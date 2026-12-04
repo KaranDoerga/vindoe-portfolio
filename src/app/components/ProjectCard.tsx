@@ -1,60 +1,77 @@
+import Image from 'next/image'
+import type { Project } from '@/data/projects'
+
 type ProjectCardProps = {
-  title: string
-  description: string
-  techStack: string[]
-  githubUrl?: string
-  liveUrl?: string
+  project: Project
+  onOpen: (project: Project) => void
 }
 
-export default function ProjectCard({
-  title,
-  description,
-  techStack,
-  githubUrl,
-  liveUrl,
-}: ProjectCardProps) {
-  return (
-    <div className="group rounded-lg border border-gray-200 bg-gray-50 p-6 transition-all hover:border-red-600 hover:shadow-lg">
-      <h3 className="text-xl font-bold text-gray-900">{title}</h3>
-      <p className="mt-2 text-sm text-gray-600 line-clamp-8">{description}</p>
+const MAX_TAGS = 4
 
-      {/* Tech Stack */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {techStack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600"
-          >
-            {tech}
+export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
+  const cover = project.screenshots[0]
+  const visibleTags = project.techStack.slice(0, MAX_TAGS)
+  const extraTags = project.techStack.length - visibleTags.length
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(project)}
+      aria-haspopup="dialog"
+      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+    >
+      {/* Cover */}
+      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900">
+        {cover ? (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center">
+            <span className="select-none text-5xl font-black tracking-tight text-white/10">
+              {project.title.charAt(0)}
+            </span>
+          </div>
+        )}
+        {project.type && (
+          <span className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+            {project.type}
           </span>
-        ))}
+        )}
+        <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white">
+            Bekijk project
+          </span>
+        </div>
       </div>
 
-      {/* Links */}
-      {(githubUrl || liveUrl) && (
-        <div className="mt-4 flex gap-3">
-          {githubUrl && (
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-gray-700 transition-colors hover:text-red-600"
+      {/* Body */}
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-bold text-gray-900 transition-colors group-hover:text-red-600">
+          {project.title}
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{project.summary}</p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {visibleTags.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600"
             >
-              GitHub →
-            </a>
-          )}
-          {liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-gray-700 transition-colors hover:text-red-600"
-            >
-              Live Demo →
-            </a>
+              {tech}
+            </span>
+          ))}
+          {extraTags > 0 && (
+            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500">
+              +{extraTags}
+            </span>
           )}
         </div>
-      )}
-    </div>
+      </div>
+    </button>
   )
 }
