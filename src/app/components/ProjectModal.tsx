@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import type { Project } from '@/data/projects'
+import TechIcon from './TechIcon'
 
 type ProjectModalProps = {
   project: Project
@@ -199,12 +200,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-red-600/15 px-3 py-1 text-xs font-medium text-red-300 ring-1 ring-red-500/30"
-                  >
-                    {tech}
-                  </span>
+                  <TechIcon key={tech} name={tech} showLabel dark />
                 ))}
               </div>
             </div>

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { Project } from '@/data/projects'
+import TechIcon from './TechIcon'
 
 type ProjectCardProps = {
   project: Project
@@ -56,17 +57,12 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{project.summary}</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           {visibleTags.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600"
-            >
-              {tech}
-            </span>
+            <TechIcon key={tech} name={tech} />
           ))}
           {extraTags > 0 && (
-            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500">
+            <span className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-500">
               +{extraTags}
             </span>
           )}
