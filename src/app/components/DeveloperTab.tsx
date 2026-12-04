@@ -1,5 +1,6 @@
 import SkillCard from './SkillCard'
 import ProjectsSection from './ProjectsSection'
+import Reveal from './Reveal'
 import { featuredProject } from '@/data/projects'
 
 // Skills organized by category
@@ -26,6 +27,7 @@ export default function DeveloperTab() {
   return (
     <div className="space-y-12">
       {/* Featured Hero Project Section */}
+      <Reveal>
       <section>
         <div className="rounded-xl border-2 border-red-600 bg-gradient-to-br from-gray-800 to-gray-700 p-8">
           <div className="grid items-center gap-8 md:grid-cols-2">
@@ -59,6 +61,7 @@ export default function DeveloperTab() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Projects Section */}
       <ProjectsSection />
@@ -73,8 +76,10 @@ export default function DeveloperTab() {
             Languages
           </h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {languageSkills.map((skill) => (
-              <SkillCard key={skill.name} name={skill.name} icon={skill.icon} />
+            {languageSkills.map((skill, i) => (
+              <Reveal key={skill.name} delay={i * 60}>
+                <SkillCard name={skill.name} icon={skill.icon} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -85,8 +90,10 @@ export default function DeveloperTab() {
             Frameworks & Tools
           </h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {frameworksAndTools.map((skill) => (
-              <SkillCard key={skill.name} name={skill.name} icon={skill.icon} />
+            {frameworksAndTools.map((skill, i) => (
+              <Reveal key={skill.name} delay={(i % 6) * 60}>
+                <SkillCard name={skill.name} icon={skill.icon} />
+              </Reveal>
             ))}
           </div>
         </div>

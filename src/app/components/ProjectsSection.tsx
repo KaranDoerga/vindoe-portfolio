@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
+import Reveal from './Reveal'
 import { projects, type Project } from '@/data/projects'
 
 export default function ProjectsSection() {
@@ -17,8 +18,10 @@ export default function ProjectsSection() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} onOpen={setSelected} />
+        {projects.map((project, i) => (
+          <Reveal key={project.slug} delay={i * 120} className="h-full">
+            <ProjectCard project={project} onOpen={setSelected} />
+          </Reveal>
         ))}
       </div>
 

@@ -78,9 +78,11 @@ export default function TabNavigation() {
       {/* Tab Content */}
       <main className="flex-1 pb-32 md:pb-20">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          {activeTab === 'developer' && <DeveloperTab />}
-          {activeTab === 'beats' && <BeatsTab />}
-          {activeTab === 'about' && <AboutTab />}
+          <div key={activeTab} className="tab-enter">
+            {activeTab === 'developer' && <DeveloperTab />}
+            {activeTab === 'beats' && <BeatsTab />}
+            {activeTab === 'about' && <AboutTab />}
+          </div>
         </div>
       </main>
 
