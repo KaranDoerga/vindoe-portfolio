@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function AboutTab() {
   return (
@@ -21,13 +22,13 @@ export default function AboutTab() {
 
           <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
             {/* Photo */}
-            <div className="mx-auto flex h-60 w-60 items-center justify-center rounded-2xl border-3 border-red-400 md:mx-0">
+            <div className="mx-auto h-60 w-60 rounded-2xl bg-gradient-to-br from-red-300 via-red-500 to-red-800 p-[3px] md:mx-0">
               <Image
                 src="/me.jpg"
                 alt="Karan"
                 width={240}
                 height={240}
-                className="rounded-2xl object-cover"
+                className="h-full w-full rounded-[13px] object-cover"
               />
             </div>
 
@@ -49,8 +50,8 @@ export default function AboutTab() {
         </section>
 
         {/* Developer Journey */}
-        <section className="rounded-lg border border-green-200 bg-gray-50 p-6">
-          <h3 className="mb-3 text-xl font-bold text-gray-900">💻 Developer Carière</h3>
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
+          <h3 className="mb-3 text-xl font-bold text-gray-900">Developer Carière</h3>
           <p className="leading-relaxed text-gray-700">
             Als student software developer ben ik voortdurend aan het leren en bouw ik projecten die me uitdagen om te groeien. 
             Ik heb met verschillende technologieën gewerkt, van frontend frameworks tot backend tools.
@@ -59,8 +60,8 @@ export default function AboutTab() {
         </section>
 
         {/* Music Journey */}
-        <section className="rounded-lg border border-purple-200 bg-gray-50 p-6">
-          <h3 className="mb-3 text-xl font-bold text-gray-900">🎵 Muziekproductie</h3>
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
+          <h3 className="mb-3 text-xl font-bold text-gray-900">Muziekproductie</h3>
           <p className="leading-relaxed text-gray-700">
             Beatmaking is mijn creatieve uitlaatklep. 
             Ik produceer beats in verschillende genres, met de focus op het creëren van unieke stijlen en harde, pakkende ritmes. 
@@ -69,8 +70,8 @@ export default function AboutTab() {
         </section>
 
         {/* Current Status & Goals */}
-        <section className="rounded-lg border border-blue-200 bg-gray-50 p-6">
-          <h3 className="mb-3 text-xl font-bold text-gray-900">🚀 Huidige Focus</h3>
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
+          <h3 className="mb-3 text-xl font-bold text-gray-900">Huidige Focus</h3>
           <p className="leading-relaxed text-gray-700">
             Op dit moment richt ik me op het uitbreiden van mijn technische vaardigheden, terwijl ik mijn unieke sound als producer blijf ontwikkelen. 
             Ik ben actief op zoek naar kansen om samen te werken, te leren van ervaren developers en in contact te komen met andere creators binnen zowel de tech- als de muziekindustrie.
@@ -78,12 +79,56 @@ export default function AboutTab() {
         </section>
 
         {/* Call to Action */}
-        <section className="rounded-lg border-2 border-orange-200 bg-orange-50 p-6 text-center">
-          <h3 className="mb-3 text-xl font-bold text-gray-900">🤝 Connect 🤝</h3>
-          <p className="leading-relaxed text-gray-700">
+        <section
+          className="relative overflow-hidden rounded-2xl border border-white/10 p-8 text-center shadow-xl md:p-10"
+          style={{
+            background:
+              'radial-gradient(ellipse at 0% 0%, rgba(248,113,113,0.45) 0%, transparent 55%), radial-gradient(ellipse at 100% 100%, rgba(69,10,10,0.85) 0%, transparent 60%), linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15), 0 20px 40px -20px rgba(127,29,29,0.6)',
+          }}
+        >
+          {/* Subtiel stippenpatroon */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
+              maskImage: 'linear-gradient(to bottom, black, transparent 80%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 80%)',
+            }}
+          />
+          <h3 className="relative mb-3 text-2xl font-bold text-white">Connect</h3>
+          <p className="relative mx-auto max-w-2xl leading-relaxed text-red-50">
             Ik ben altijd geïnteresseerd in contact met andere developers, muzikanten en creators. 
-            Of je nu wilt samenwerken aan een project, over tech wilt praten of gewoon wilt viben op wat beats, neem gerust contact op via één van de social links hieronder.
+            Of je nu wilt samenwerken aan een project, over tech wilt praten of gewoon wilt viben op wat beats, neem gerust contact op via het contactformulier of één van de social links hieronder.
           </p>
+          <Link
+            href="/contact"
+            className="group relative mt-6 inline-flex items-center gap-2.5 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-red-800 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-900"
+          >
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 7l9 6 9-6" />
+            </svg>
+            Stuur een bericht
+            <svg
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
         </section>
       </div>
     </div>

@@ -7,7 +7,8 @@ const languageSkills = [
   { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
   { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
   { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
-  { name: 'HTML/CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+  { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+  { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
 ]
 
 const frameworksAndTools = [
@@ -31,7 +32,7 @@ export default function DeveloperTab() {
             {/* Left side: Content */}
             <div>
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-400">
-                ⭐ Featured Project
+                Featured Project
               </p>
               <h2 className="mb-4 text-3xl font-bold text-white">{featuredProject.title}</h2>
               <p className="mb-5 leading-relaxed text-gray-300">{featuredProject.description}</p>

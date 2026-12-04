@@ -43,33 +43,33 @@ export default function TabNavigation() {
           <div className="flex space-x-8">
             <button
               onClick={() => handleTabClick('about')}
-              className={`border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
+              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
                 activeTab === 'about'
                   ? 'border-red-500 text-red-500'
                   : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
               }`}
             >
-              👤 About Me
+              About Me
             </button>
             <button
               onClick={() => handleTabClick('developer')}
-              className={`border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
+              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
                 activeTab === 'developer'
                   ? 'border-red-500 text-red-500'
                   : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
               }`}
             >
-              💻 Developer
+              Developer
             </button>
             <button
               onClick={() => handleTabClick('beats')}
-              className={`border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
+              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
                 activeTab === 'beats'
                   ? 'border-red-500 text-red-500'
                   : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
               }`}
             >
-              🎵 Beats
+              Beats
             </button>
           </div>
         </div>
@@ -89,36 +89,33 @@ export default function TabNavigation() {
         <div className="grid grid-cols-3">
           <button
             onClick={() => handleTabClick('about')}
-            className={`flex flex-col items-center py-3 text-xs font-medium transition-colors ${
+            className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'about'
                 ? 'text-red-600'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            <span className="text-2xl">👤</span>
-            <span className="mt-1">About Me</span>
+            <span>About Me</span>
           </button>
           <button
             onClick={() => handleTabClick('developer')}
-            className={`flex flex-col items-center py-3 text-xs font-medium transition-colors ${
+            className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'developer'
                 ? 'text-red-600'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            <span className="text-2xl">💻</span>
-            <span className="mt-1">Developer</span>
+            <span>Developer</span>
           </button>
           <button
             onClick={() => handleTabClick('beats')}
-            className={`flex flex-col items-center py-3 text-xs font-medium transition-colors ${
+            className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'beats'
                 ? 'text-red-600'
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            <span className="text-2xl">🎵</span>
-            <span className="mt-1">Beats</span>
+            <span>Beats</span>
           </button>
         </div>
       </nav>
