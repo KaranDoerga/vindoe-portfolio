@@ -15,6 +15,9 @@ const techIcons: Record<string, string> = {
   'Node.js': `${base}/nodejs/nodejs-original.svg`,
   'Tailwind CSS': `${base}/tailwindcss/tailwindcss-original.svg`,
   Git: `${base}/git/git-original.svg`,
+  Python: `${base}/python/python-original.svg`,
+  MicroPython: `${base}/python/python-original.svg`,
+  PyQt6: `${base}/qt/qt-original.svg`,
 }
 
 export function getTechIcon(name: string): string | undefined {
