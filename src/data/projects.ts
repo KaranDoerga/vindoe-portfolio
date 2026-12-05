@@ -85,9 +85,27 @@ export const projects: Project[] = [
   },
 ]
 
-export const featuredProject = {
-  title: 'Upcoming...',
-  description:
-    'Een spannend nieuw project is in de maak! Binnenkort zal ik een gloednieuw project onthullen dat momenteel in ontwikkeling is. Blijf op de hoogte voor meer details en een diepgaande blik op wat er komen gaat.',
-  techStack: ['Technologieën worden binnenkort onthuld!'],
+/** Het uitgelichte project bovenaan de Developer-pagina. */
+export const featuredProject: Project = {
+  slug: 'vindoe-beatstore',
+  title: 'Vindoe Beatstore',
+  type: 'Eigen project · In ontwikkeling',
+  summary:
+    'Een complete webshop waar ik mijn eigen beats verkoop: luisteren, een licentie kiezen, betalen en direct downloaden.',
+  description: [
+    'Vindoe Beatstore is mijn eigen webshop voor beats, van begin tot eind zelf gebouwd. Bezoekers kunnen beats beluisteren, filteren op genre en kiezen uit vier licenties (Basic, Premium, Unlimited en Exclusive), elk met eigen rechten en prijs.',
+    'Betalen gaat via Stripe Checkout. Na een geslaagde betaling maakt een webhook de bestelling aan en krijgt de koper een tijdelijke downloadlink. De audiobestanden staan privé in S3 en worden alleen via een beveiligde, verlopende link uitgedeeld. Via een eigen beheeromgeving upload en beheer ik de beats zelf.',
+  ],
+  highlights: [
+    'Afspeler met previews, genrefilters en een detailpagina per beat',
+    'Vier licentietypes met eigen prijs en rechten',
+    'Betalen via Stripe Checkout, bestelling wordt bevestigd via een webhook',
+    'Download na aankoop via een token dat 48 uur geldig is',
+    'Privé audiobestanden in S3, alleen bereikbaar via presigned URLs',
+    'Beheeromgeving met login om beats te uploaden en aan te passen',
+  ],
+  techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
+  githubUrl: 'https://github.com/KaranDoerga/vindoe-beatstore',
+  video: { src: '/projects/vindoe-beatstore/demo.mp4', caption: 'Beats beluisteren, filteren en licenties bekijken' },
+  screenshots: [],
 }

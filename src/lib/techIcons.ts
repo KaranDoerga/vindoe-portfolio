@@ -18,6 +18,8 @@ const techIcons: Record<string, string> = {
   Python: `${base}/python/python-original.svg`,
   MicroPython: `${base}/python/python-original.svg`,
   PyQt6: `${base}/qt/qt-original.svg`,
+  Prisma: `${base}/prisma/prisma-original.svg`,
+  PostgreSQL: `${base}/postgresql/postgresql-original.svg`,
 }
 
 export function getTechIcon(name: string): string | undefined {
