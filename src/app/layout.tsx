@@ -14,9 +14,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://vindoe.nl";
+const title = "Vindoe - Developer & Producer";
+const description =
+  "Portfolio van Karan: student software developer en beat producer (dancehall & shatta). Bekijk projecten, skills en beats.";
+
 export const metadata: Metadata = {
-  title: "Vindoe - Developer & Producer",
-  description: "Student software developer and beat producer portfolio. Showcasing skills, projects, and music production.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Vindoe",
+    title,
+    description,
+    locale: "nl_NL",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="nl" suppressHydrationWarning>
       <head>
         {/* Zet het thema vóór de eerste weergave, zodat er geen wit flitsje is */}
         <script
