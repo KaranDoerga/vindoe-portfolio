@@ -40,7 +40,7 @@ export default function DeveloperTab() {
 
       {/* Skills & Technologies Section */}
       <section>
-        <h2 className="mb-6 text-2xl font-bold text-gray-900">Skills & Technologies</h2>
+        <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-100">Skills & Technologies</h2>
 
         {/* Languages */}
         <div className="mb-8">

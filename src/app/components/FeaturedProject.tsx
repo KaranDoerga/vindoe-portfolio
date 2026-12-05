@@ -14,7 +14,7 @@ export default function FeaturedProject() {
 
   return (
     <section>
-      <div className="rounded-xl border-2 border-red-600 bg-gradient-to-br from-gray-800 to-gray-700 p-8">
+      <div className="rounded-xl border border-red-200 dark:border-red-900/50 bg-gradient-to-br from-gray-800 to-gray-700 p-8">
         <div className="grid items-center gap-8 md:grid-cols-2">
           {/* Links: tekst */}
           <div>

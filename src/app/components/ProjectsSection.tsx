@@ -13,7 +13,7 @@ export default function ProjectsSection() {
   return (
     <section>
       <div className="mb-6 flex items-end justify-between gap-4">
-        <h2 className="text-2xl font-bold text-gray-900">Projecten</h2>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Projecten</h2>
         <p className="hidden text-sm text-gray-500 sm:block">Klik op een project voor meer info</p>
       </div>
 

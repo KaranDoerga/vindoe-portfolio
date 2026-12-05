@@ -5,6 +5,7 @@ import DeveloperTab from './DeveloperTab'
 import BeatsTab from './BeatsTab'
 import AboutTab from './AboutTab'
 import Header from './Header'
+import ThemeToggle from './ThemeToggle'
 
 type TabType = 'developer' | 'beats' | 'about'
 
@@ -40,8 +41,9 @@ export default function TabNavigation() {
     <div className="flex min-h-screen flex-col">
       {/* Mobiel: alleen het logo bovenaan, de tabs staan onderin */}
       <header className="border-b border-gray-800 bg-black md:hidden">
-        <div className="flex h-16 items-center justify-center">
+        <div className="relative flex h-16 items-center justify-center">
           <Header />
+          <ThemeToggle className="absolute right-3 top-1/2 -translate-y-1/2" />
         </div>
       </header>
 
@@ -49,6 +51,7 @@ export default function TabNavigation() {
       <header className="sticky top-0 z-40 hidden border-b border-gray-800 bg-black md:block">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Header />
+          <div className="flex h-full items-center gap-3">
           <nav aria-label="Hoofdnavigatie" className="flex h-full space-x-2">
             {(
               [
@@ -71,6 +74,8 @@ export default function TabNavigation() {
               </button>
             ))}
           </nav>
+          <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -90,14 +95,14 @@ export default function TabNavigation() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-12 left-0 right-0 border-t border-gray-200 bg-white md:hidden">
+      <nav className="fixed bottom-12 left-0 right-0 border-t border-gray-200 bg-white md:hidden dark:border-gray-800 dark:bg-gray-950">
         <div className="grid grid-cols-3">
           <button
             onClick={() => handleTabClick('about')}
             className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'about'
                 ? 'text-red-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
             }`}
           >
             <span>About Me</span>
@@ -107,7 +112,7 @@ export default function TabNavigation() {
             className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'developer'
                 ? 'text-red-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
             }`}
           >
             <span>Developer</span>
@@ -117,7 +122,7 @@ export default function TabNavigation() {
             className={`flex cursor-pointer flex-col items-center py-3 text-xs font-medium transition-colors ${
               activeTab === 'beats'
                 ? 'text-red-600'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
             }`}
           >
             <span>Beats</span>

@@ -15,7 +15,7 @@ export default function BeatCard({
   tags,
 }: BeatCardProps) {
   return (
-    <div className="group rounded-lg border border-gray-200 bg-gray-50 p-3 transition-all duration-200 hover:border-red-600 hover:shadow-lg">
+    <div className="group rounded-lg border border-gray-200 bg-gray-50 p-3 transition-all duration-200 hover:border-red-600 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
       {soundcloudUrl ? (
         <SoundCloudEmbed url={soundcloudUrl} title={title} />
       ) : youtubeId ? (
@@ -23,7 +23,7 @@ export default function BeatCard({
       ) : null}
 
       <div className="mt-4">
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
+        <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100">{title}</h3>
 
         {/* Tags */}
         {tags && tags.length > 0 && (
@@ -31,7 +31,7 @@ export default function BeatCard({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-red-50 px-2 py-1 text-xs font-medium text-red-600"
+                className="rounded-full bg-red-50 px-2 py-1 text-xs font-medium text-red-600 dark:bg-red-950 dark:text-red-400"
               >
                 {tag}
               </span>

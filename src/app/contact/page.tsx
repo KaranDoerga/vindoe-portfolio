@@ -52,12 +52,12 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen bg-gray-50 pb-20 dark:bg-gray-950">
       <div className="mx-auto max-w-2xl px-4 py-8">
         {/* Back Button */}
         <button
           onClick={() => router.push('/')}
-          className="mb-6 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 hover:cursor-pointer"
+          className="mb-6 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 hover:cursor-pointer dark:text-gray-400 dark:hover:text-white"
         >
           <svg
             className="h-5 w-5"
@@ -77,10 +77,10 @@ export default function ContactPage() {
 
         {/* Page Heading */}
         <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold text-gray-900">
+          <h1 className="mb-2 text-4xl font-bold text-gray-900 dark:text-gray-100">
             Neem contact op
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             Heb je een vraag of wil je samenwerken? Stuur me een bericht en ik neem zo snel mogelijk contact met je op!
           </p>
         </div>
@@ -88,13 +88,13 @@ export default function ContactPage() {
         {/* Contact Form */}
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm"
+          className="space-y-4 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900"
         >
           {/* Name Field */}
           <div>
             <label
               htmlFor="name"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Naam
             </label>
@@ -102,7 +102,7 @@ export default function ContactPage() {
               {...register('name')}
               type="text"
               id="name"
-              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600"
+              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 dark:placeholder:text-gray-600"
               placeholder="Jouw naam"
             />
             {errors.name && (
@@ -116,7 +116,7 @@ export default function ContactPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Email
             </label>
@@ -124,7 +124,7 @@ export default function ContactPage() {
               {...register('email')}
               type="email"
               id="email"
-              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600"
+              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 dark:placeholder:text-gray-600"
               placeholder="your.email@example.com"
             />
             {errors.email && (
@@ -138,7 +138,7 @@ export default function ContactPage() {
           <div>
             <label
               htmlFor="subject"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Onderwerp
             </label>
@@ -146,7 +146,7 @@ export default function ContactPage() {
               {...register('subject')}
               type="text"
               id="subject"
-              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600"
+              className="w-full rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 dark:placeholder:text-gray-600"
               placeholder="Wat is het onderwerp?"
             />
             {errors.subject && (
@@ -160,7 +160,7 @@ export default function ContactPage() {
           <div>
             <label
               htmlFor="message"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Bericht
             </label>
@@ -168,7 +168,7 @@ export default function ContactPage() {
               {...register('message')}
               id="message"
               rows={6}
-              className="w-full resize-y rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600"
+              className="w-full resize-y rounded-lg border border-gray-200 p-3 transition-all focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-300 text-gray-600 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 dark:placeholder:text-gray-600"
               placeholder="Vertel me meer..."
             />
             {errors.message && (

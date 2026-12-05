@@ -16,7 +16,7 @@ export default function TechIcon({ name, showLabel = false, dark = false }: Tech
     return (
       <span
         className={`rounded-full px-3 py-1 text-xs font-medium ${
-          dark ? 'bg-white/10 text-gray-200' : 'bg-gray-100 text-gray-600'
+          dark ? 'bg-white/10 text-gray-200' : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300'
         }`}
       >
         {name}

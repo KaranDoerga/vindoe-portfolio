@@ -24,13 +24,13 @@ export default function AboutTab() {
 
           <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-10">
             {/* Photo */}
-            <div style={{ '--hero-delay': '0ms' } as CSSProperties} className="hero-in mx-auto h-60 w-60 rounded-2xl bg-gradient-to-br from-red-300 via-red-500 to-red-800 p-[3px] md:mx-0">
+            <div style={{ '--hero-delay': '0ms' } as CSSProperties} className="hero-in mx-auto h-60 w-60 overflow-hidden rounded-2xl border-2 border-red-200 dark:border-red-900/50 md:mx-0">
               <Image
                 src="/me.jpg"
                 alt="Karan"
                 width={240}
                 height={240}
-                className="h-full w-full rounded-[13px] object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
 
@@ -53,9 +53,9 @@ export default function AboutTab() {
 
         {/* Developer Journey */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
-            <h3 className="mb-3 text-xl font-bold text-gray-900">Developer Carière</h3>
-            <p className="leading-relaxed text-gray-700">
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+            <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Developer Carière</h3>
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Als student software developer ben ik voortdurend aan het leren en bouw ik projecten die me uitdagen om te groeien. 
               Ik heb met verschillende technologieën gewerkt, van frontend frameworks tot backend tools.
               Elk project is een kans om mijn vaardigheden te verbeteren en nieuwe concepten binnen softwareontwikkeling te verkennen.
@@ -65,9 +65,9 @@ export default function AboutTab() {
 
         {/* Music Journey */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
-            <h3 className="mb-3 text-xl font-bold text-gray-900">Muziekproductie</h3>
-            <p className="leading-relaxed text-gray-700">
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+            <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Muziekproductie</h3>
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Beatmaking is mijn creatieve uitlaatklep. 
               Ik produceer beats in verschillende genres, met de focus op het creëren van unieke stijlen en harde, pakkende ritmes. 
               Ik sta altijd open voor samenwerkingen en het delen van mijn muziek.
@@ -77,9 +77,9 @@ export default function AboutTab() {
 
         {/* Current Status & Goals */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6">
-            <h3 className="mb-3 text-xl font-bold text-gray-900">Huidige Focus</h3>
-            <p className="leading-relaxed text-gray-700">
+        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+            <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Huidige Focus</h3>
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Op dit moment richt ik me op het uitbreiden van mijn technische vaardigheden, terwijl ik mijn unieke sound als producer blijf ontwikkelen. 
               Ik ben actief op zoek naar kansen om samen te werken, te leren van ervaren developers en in contact te komen met andere creators binnen zowel de tech- als de muziekindustrie.
             </p>

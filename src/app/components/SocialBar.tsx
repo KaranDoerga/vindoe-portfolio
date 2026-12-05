@@ -6,7 +6,7 @@ import { InstagramIcon, TikTokIcon } from './SocialIcons'
 
 export default function SocialBar() {
   return (
-    <footer className="fixed bottom-0 left-0 right-0 border-t border-gray-200 bg-white">
+    <footer className="fixed bottom-0 left-0 right-0 border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl px-4 py-3">
         <div className="flex flex-wrap items-center justify-center gap-4 text-sm sm:gap-6">
           {/* Developer Links */}
@@ -15,7 +15,7 @@ export default function SocialBar() {
               href={socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-purple-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-purple-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="GitHub"
             >
               <svg
@@ -38,7 +38,7 @@ export default function SocialBar() {
               href={socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-blue-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="LinkedIn"
             >
               <svg 
@@ -55,7 +55,7 @@ export default function SocialBar() {
           )}
           <Link
             href="/contact"
-            className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-blue-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+            className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-blue-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Email"
           >
             <svg
@@ -83,7 +83,7 @@ export default function SocialBar() {
               href={socialLinks.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-gray-900 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-gray-900 dark:hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="TikTok"
             >
               <TikTokIcon />
@@ -94,7 +94,7 @@ export default function SocialBar() {
               href={socialLinks.soundcloud}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-orange-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-orange-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="SoundCloud"
             >
               <svg 
@@ -115,7 +115,7 @@ export default function SocialBar() {
               href={socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 transition-all duration-200 hover:-translate-y-0.5 hover:text-pink-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-gray-600 transition-all duration-200 dark:text-gray-400 hover:-translate-y-0.5 hover:text-pink-600 focus-visible:rounded focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Instagram"
             >
               <InstagramIcon />

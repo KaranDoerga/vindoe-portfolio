@@ -30,7 +30,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
       type="button"
       onClick={() => onOpen(project)}
       aria-haspopup="dialog"
-      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:border-gray-800 dark:bg-gray-900 dark:focus-visible:ring-offset-gray-950"
     >
       {/* Cover */}
       <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900">
@@ -76,17 +76,17 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold text-gray-900 transition-colors group-hover:text-red-600">
+        <h3 className="text-lg font-bold text-gray-900 transition-colors group-hover:text-red-600 dark:text-gray-100">
           {project.title}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{project.summary}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{project.summary}</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {visibleTags.map((tech) => (
             <TechIcon key={tech} name={tech} />
           ))}
           {extraTags > 0 && (
-            <span className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-500">
+            <span className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
               +{extraTags}
             </span>
           )}
