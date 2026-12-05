@@ -86,7 +86,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
             <TechIcon key={tech} name={tech} />
           ))}
           {extraTags > 0 && (
-            <span className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+            <span className="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-500">
               +{extraTags}
             </span>
           )}

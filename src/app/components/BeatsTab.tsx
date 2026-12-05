@@ -38,7 +38,7 @@ export default function BeatsTab() {
           </p>
           <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-gray-100">Beats van Vindoe</h2>
           <p className="max-w-2xl leading-relaxed text-gray-700 dark:text-gray-300">
-            Naast software bouw ik ook beats. Onder de naam Vindoe maak ik vooral Dancehall en
+            Naast software maak ik ook beats. Onder de naam Vindoe maak ik vooral Dancehall en
             Shatta, maar ook onder andere Afro, Kizomba, HipHop, R&B, Trap en meer. Hieronder luister je
             beats die ik online heb staan, meer vind je op SoundCloud.
           </p>

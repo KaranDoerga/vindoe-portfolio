@@ -53,7 +53,7 @@ export default function AboutTab() {
 
         {/* Developer Journey */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+        <section className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-all hover:border-red-600 hover:shadow-md dark:border-red-900/50 dark:bg-gray-900">
             <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Developer Carière</h3>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Als student software developer ben ik voortdurend aan het leren en bouw ik projecten die me uitdagen om te groeien. 
@@ -65,7 +65,7 @@ export default function AboutTab() {
 
         {/* Music Journey */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+        <section className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-all hover:border-red-600 hover:shadow-md dark:border-red-900/50 dark:bg-gray-900">
             <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Muziekproductie</h3>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Beatmaking is mijn creatieve uitlaatklep. 
@@ -77,7 +77,7 @@ export default function AboutTab() {
 
         {/* Current Status & Goals */}
         <Reveal delay={0}>
-        <section className="rounded-lg border border-red-200 bg-gray-100 p-6 dark:border-red-900/50 dark:bg-gray-900">
+        <section className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-all hover:border-red-600 hover:shadow-md dark:border-red-900/50 dark:bg-gray-900">
             <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">Huidige Focus</h3>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Op dit moment richt ik me op het uitbreiden van mijn technische vaardigheden, terwijl ik mijn unieke sound als producer blijf ontwikkelen. 
