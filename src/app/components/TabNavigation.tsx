@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import DeveloperTab from './DeveloperTab'
 import BeatsTab from './BeatsTab'
 import AboutTab from './AboutTab'
+import Header from './Header'
 
 type TabType = 'developer' | 'beats' | 'about'
 
@@ -37,43 +38,41 @@ export default function TabNavigation() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Desktop Tab Navigation */}
-      <nav className="hidden border-b border-gray-800 bg-black md:block">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-8">
-            <button
-              onClick={() => handleTabClick('about')}
-              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
-                activeTab === 'about'
-                  ? 'border-red-500 text-red-500'
-                  : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
-              }`}
-            >
-              About Me
-            </button>
-            <button
-              onClick={() => handleTabClick('developer')}
-              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
-                activeTab === 'developer'
-                  ? 'border-red-500 text-red-500'
-                  : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
-              }`}
-            >
-              Developer
-            </button>
-            <button
-              onClick={() => handleTabClick('beats')}
-              className={`cursor-pointer border-b-2 px-4 py-4 text-sm font-medium transition-colors ${
-                activeTab === 'beats'
-                  ? 'border-red-500 text-red-500'
-                  : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
-              }`}
-            >
-              Beats
-            </button>
-          </div>
+      {/* Mobiel: alleen het logo bovenaan, de tabs staan onderin */}
+      <header className="border-b border-gray-800 bg-black md:hidden">
+        <div className="flex h-16 items-center justify-center">
+          <Header />
         </div>
-      </nav>
+      </header>
+
+      {/* Desktop: logo links, tabs rechts, de balk blijft bovenaan staan bij scrollen */}
+      <header className="sticky top-0 z-40 hidden border-b border-gray-800 bg-black md:block">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Header />
+          <nav aria-label="Hoofdnavigatie" className="flex h-full space-x-2">
+            {(
+              [
+                ['about', 'About Me'],
+                ['developer', 'Developer'],
+                ['beats', 'Beats'],
+              ] as const
+            ).map(([tab, label]) => (
+              <button
+                key={tab}
+                onClick={() => handleTabClick(tab)}
+                aria-current={activeTab === tab ? 'page' : undefined}
+                className={`flex h-full cursor-pointer items-center border-b-2 px-4 text-sm font-medium transition-colors ${
+                  activeTab === tab
+                    ? 'border-red-500 text-red-500'
+                    : 'border-transparent text-gray-400 hover:border-gray-600 hover:text-gray-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </header>
 
       {/* Tab Content */}
       <main className="flex-1 pb-32 md:pb-20">
@@ -83,6 +82,10 @@ export default function TabNavigation() {
             {activeTab === 'beats' && <BeatsTab />}
             {activeTab === 'about' && <AboutTab />}
           </div>
+
+          <p className="mt-16 text-center text-xs text-gray-400">
+            © {new Date().getFullYear()} Vindoe
+          </p>
         </div>
       </main>
 

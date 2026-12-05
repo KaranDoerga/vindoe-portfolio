@@ -122,9 +122,6 @@ export default function SocialBar() {
             </a>
           )}
         </div>
-        <p className="mt-1.5 text-center text-xs text-gray-400">
-          © {new Date().getFullYear()} Vindoe
-        </p>
       </div>
     </footer>
   )
