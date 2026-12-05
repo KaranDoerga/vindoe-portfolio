@@ -5,6 +5,18 @@ import Image from 'next/image'
 import type { Project } from '@/data/projects'
 import TechIcon from './TechIcon'
 
+/** Haalt de naam van het platform uit de link, zodat de knop klopt bij GitHub én GitLab. */
+function getRepoLabel(url: string): string {
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    if (host.includes('gitlab')) return 'GitLab'
+    if (host.includes('bitbucket')) return 'Bitbucket'
+  } catch {
+    // ongeldige URL: val terug op GitHub
+  }
+  return 'GitHub'
+}
+
 type ProjectModalProps = {
   project: Project
   onClose: () => void
@@ -15,9 +27,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
 
-  const { screenshots } = project
+  const { screenshots, video } = project
   const count = screenshots.length
   const current = screenshots[index]
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
 
   const go = useCallback(
     (step: number) => {
@@ -87,11 +104,24 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </svg>
         </button>
 
-        <div className="grid flex-1 overflow-y-auto md:grid-cols-[1.4fr_1fr]">
+        <div className="grid flex-1 overflow-y-auto md:grid-cols-[1.4fr_1fr] md:grid-rows-[auto_1fr]">
           {/* Screenshots */}
-          <div className="bg-black/40 p-4 md:p-6">
+          <div className="bg-black/40 p-4 md:col-start-1 md:row-start-1 md:p-6 md:pb-0">
             <div className="relative aspect-video overflow-hidden rounded-xl border border-gray-700 bg-gray-800">
-              {current ? (
+              {video ? (
+                <video
+                  src={video.src}
+                  poster={video.poster}
+                  autoPlay={!reducedMotion}
+                  controls={reducedMotion}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label={`Demo van ${project.title}`}
+                  className="h-full w-full object-contain"
+                />
+              ) : current ? (
                 <Image
                   key={current.src}
                   src={current.src}
@@ -108,11 +138,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <circle cx="9" cy="10" r="1.5" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 16l-5-5-8 8" />
                   </svg>
-                  <span className="text-sm">Screenshots volgen binnenkort</span>
+                  <span className="text-sm">Demo volgt binnenkort</span>
                 </div>
               )}
 
-              {count > 1 && (
+              {!video && count > 1 && (
                 <>
                   <button
                     onClick={() => go(-1)}
@@ -136,11 +166,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               )}
             </div>
 
-            {current?.caption && (
-              <p className="mt-3 text-center text-sm text-gray-400">{current.caption}</p>
+            {(video?.caption ?? current?.caption) && (
+              <p className="mt-3 text-center text-sm text-gray-400">
+                {video?.caption ?? current?.caption}
+              </p>
             )}
 
-            {count > 1 && (
+            {!video && count > 1 && (
               <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
                 {screenshots.map((shot, i) => (
                   <button
@@ -161,8 +193,47 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
           </div>
 
+          {/* Tech stack en links */}
+          <div className="order-3 bg-black/40 p-4 pt-2 md:order-none md:col-start-1 md:row-start-2 md:p-6 md:pt-6">
+            <div>
+              <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
+                Tech stack
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.techStack.map((tech) => (
+                  <TechIcon key={tech} name={tech} showLabel dark />
+                ))}
+              </div>
+            </div>
+
+            {(project.githubUrl || project.liveUrl) && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                  >
+                    Live demo →
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-gray-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-red-500 hover:text-red-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                  >
+                    Bekijk code op {getRepoLabel(project.githubUrl)} →
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Info */}
-          <div className="flex flex-col p-6 md:p-8">
+          <div className="order-2 flex flex-col p-6 md:order-none md:col-start-2 md:row-span-2 md:row-start-1 md:p-8">
             {project.type && (
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-400">
                 {project.type}
@@ -191,42 +262,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </li>
                   ))}
                 </ul>
-              </div>
-            )}
-
-            <div className="mt-6">
-              <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
-                Tech stack
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <TechIcon key={tech} name={tech} showLabel dark />
-                ))}
-              </div>
-            </div>
-
-            {(project.githubUrl || project.liveUrl) && (
-              <div className="mt-8 flex flex-wrap gap-3 md:mt-auto md:pt-8">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-                  >
-                    Live demo →
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-gray-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-red-500 hover:text-red-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-                  >
-                    Bekijk code op GitHub →
-                  </a>
-                )}
               </div>
             )}
           </div>

@@ -5,6 +5,14 @@ export type Screenshot = {
   caption?: string
 }
 
+export type ProjectVideo = {
+  /** Pad vanuit /public, bijv. "/projects/festival-travel-system/demo.mp4" */
+  src: string
+  /** Optionele afbeelding die getoond wordt tot de video laadt */
+  poster?: string
+  caption?: string
+}
+
 export type Project = {
   slug: string
   title: string
@@ -20,8 +28,13 @@ export type Project = {
   githubUrl?: string
   liveUrl?: string
   /**
+   * Stille demo-video (mp4) in /public/projects/<slug>/.
+   * Heeft een project een video, dan wordt die getoond in plaats van de screenshots.
+   */
+  video?: ProjectVideo
+  /**
    * Screenshots staan in /public/projects/<slug>/.
-   * Zolang deze lijst leeg is, toont de site een nette placeholder.
+   * Zolang er geen video en geen screenshots zijn, toont de site een nette placeholder.
    */
   screenshots: Screenshot[]
 }
@@ -45,24 +58,7 @@ export const projects: Project[] = [
     ],
     techStack: ['Laravel', 'PHP', 'MySQL', 'Blade'],
     githubUrl: 'https://github.com/KaranDoerga/ftsproject',
-    screenshots: [],
-  },
-  {
-    slug: 'portfolio-website-old',
-    title: 'Portfolio website (old)',
-    type: 'Schoolproject',
-    summary:
-      'Mijn eerste persoonlijke portfolio, gebouwd met PHP, HTML, CSS en MySQL.',
-    description: [
-      'Een portfolio website gemaakt met PHP voor een schoolproject. Het project omvatte het bouwen van een persoonlijke portfolio website met PHP, HTML, CSS en MySQL.',
-      'Het doel was om mijn vaardigheden in webontwikkeling te demonstreren en een platform te creëren om mijn werk te presenteren.',
-    ],
-    highlights: [
-      'Homepage, over mij, projecten en contactpagina',
-      'Gebouwd met PHP en een MySQL-database',
-    ],
-    techStack: ['PHP', 'HTML', 'CSS', 'MySQL'],
-    githubUrl: 'https://github.com/KaranDoerga/profileapp',
+    video: { src: '/projects/festival-travel-system/demo.mp4', caption: 'Korte demo van de applicatie' },
     screenshots: [],
   },
 ]

@@ -1,3 +1,6 @@
+'use client'
+
+import { useRef } from 'react'
 import Image from 'next/image'
 import type { Project } from '@/data/projects'
 import TechIcon from './TechIcon'
@@ -11,6 +14,17 @@ const MAX_TAGS = 4
 
 export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const cover = project.screenshots[0]
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  const playPreview = () => {
+    videoRef.current?.play().catch(() => {})
+  }
+  const pausePreview = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.pause()
+    video.currentTime = 0
+  }
   const visibleTags = project.techStack.slice(0, MAX_TAGS)
   const extraTags = project.techStack.length - visibleTags.length
 
@@ -19,11 +33,27 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
       type="button"
       onClick={() => onOpen(project)}
       aria-haspopup="dialog"
+      onMouseEnter={playPreview}
+      onMouseLeave={pausePreview}
+      onFocus={playPreview}
+      onBlur={pausePreview}
       className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
     >
       {/* Cover */}
       <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900">
-        {cover ? (
+        {project.video ? (
+          <video
+            ref={videoRef}
+            src={`${project.video.src}#t=0.001`}
+            poster={project.video.poster}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : cover ? (
           <Image
             src={cover.src}
             alt={cover.alt}
