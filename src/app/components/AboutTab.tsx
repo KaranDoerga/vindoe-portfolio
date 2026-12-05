@@ -44,8 +44,8 @@ export default function AboutTab() {
                 Software Developer • Beat Producer
               </p>
               <p style={{ '--hero-delay': '450ms' } as CSSProperties} className="hero-in text-sm leading-relaxed text-gray-300 md:text-base">
-                Hey, ik ben Karan en ik ben een student software developer met een passie voor het creëren van intuïtieve webapplicaties.
-                Naast software ontwikkeling ben ik ook een beatmaker, waarbij ik mijn creativiteit uitdruk in de wereld van muziekproductie.
+                Student Software Developer aan de Hogeschool Windesheim en Beat Producer onder de naam Vindoe.
+                Gepassioneerd over het bouwen van innovatieve softwareoplossingen en het creëren van unieke beats.
               </p>
             </div>
           </div>

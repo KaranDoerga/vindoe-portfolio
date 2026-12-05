@@ -1,10 +1,12 @@
 type SoundCloudEmbedProps = {
-  /** Gewone SoundCloud-link naar een track of afspeellijst */
+  /** Gewone SoundCloud-link naar een track, afspeellijst of profiel */
   url: string
   title: string
+  /** Hoogte in px: 166 voor één track, hoger voor een lijst met tracks */
+  height?: number
 }
 
-export default function SoundCloudEmbed({ url, title }: SoundCloudEmbedProps) {
+export default function SoundCloudEmbed({ url, title, height = 166 }: SoundCloudEmbedProps) {
   const params = new URLSearchParams({
     url,
     color: '#dc2626',
@@ -19,7 +21,8 @@ export default function SoundCloudEmbed({ url, title }: SoundCloudEmbedProps) {
   return (
     <div className="overflow-hidden rounded-lg">
       <iframe
-        className="h-[166px] w-full"
+        className="w-full"
+        style={{ height }}
         src={`https://w.soundcloud.com/player/?${params.toString()}`}
         title={title}
         allow="autoplay"

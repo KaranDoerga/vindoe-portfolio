@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import BeatCard from './BeatCard'
 import Reveal from './Reveal'
+import SoundCloudEmbed from './SoundCloudEmbed'
 import { InstagramIcon, TikTokIcon } from './SocialIcons'
 import { loadBeatsData } from '@/lib/beats'
 import { socialLinks } from '@/lib/socials'
@@ -38,16 +39,30 @@ export default function BeatsTab() {
           <h2 className="mb-4 text-3xl font-bold text-gray-900">Beats van Vindoe</h2>
           <p className="max-w-2xl leading-relaxed text-gray-700">
             Naast software bouw ik ook beats. Onder de naam Vindoe maak ik vooral Dancehall en
-            Shatta, maar ook onder andere Afro, HipHop, R&B, Trap en meer. Hieronder luister je
+            Shatta, maar ook onder andere Afro, Kizomba, HipHop, R&B, Trap en meer. Hieronder luister je
             beats die ik online heb staan, meer vind je op SoundCloud.
           </p>
         </section>
       </Reveal>
 
-      {/* Luisteren */}
+      {/* Luisteren: toont automatisch de nieuwste tracks van het SoundCloud-profiel */}
+      <section>
+        <h2 className="mb-6 text-2xl font-bold text-gray-900">Nu luisteren</h2>
+        <Reveal>
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+            <SoundCloudEmbed
+              url={socialLinks.soundcloud}
+              title="Nieuwste beats van Vindoe op SoundCloud"
+              height={300}
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Handmatig uitgelicht: alleen zichtbaar als er beats in beats.json staan */}
       {beats.length > 0 && (
         <section>
-          <h2 className="mb-6 text-2xl font-bold text-gray-900">Nu luisteren</h2>
+          <h2 className="mb-6 text-2xl font-bold text-gray-900">Uitgelicht</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {beats.map((beat, i) => (
               <Reveal
