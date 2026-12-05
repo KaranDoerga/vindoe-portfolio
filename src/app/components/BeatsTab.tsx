@@ -1,10 +1,27 @@
 import Link from 'next/link'
 import BeatCard from './BeatCard'
 import Reveal from './Reveal'
+import { InstagramIcon, TikTokIcon } from './SocialIcons'
 import { loadBeatsData } from '@/lib/beats'
+import { socialLinks } from '@/lib/socials'
 
-const SOUNDCLOUD_URL = 'https://soundcloud.com/vindoebeats'
-const GENRES = ['Afro', 'Dancehall', 'Trap', 'Shatta', 'Basshall']
+// Korte clips met demo's van beats
+const demoChannels = [
+  {
+    name: 'TikTok',
+    handle: '@vindoe__',
+    url: socialLinks.tiktok,
+    Icon: TikTokIcon,
+    cta: 'Bekijk op TikTok →',
+  },
+  {
+    name: 'Instagram',
+    handle: '@vindoe__',
+    url: socialLinks.instagram,
+    Icon: InstagramIcon,
+    cta: 'Bekijk op Instagram →',
+  },
+]
 
 export default function BeatsTab() {
   // Load beat data from JSON file
@@ -20,19 +37,10 @@ export default function BeatsTab() {
           </p>
           <h2 className="mb-4 text-3xl font-bold text-gray-900">Beats van Vindoe</h2>
           <p className="max-w-2xl leading-relaxed text-gray-700">
-            Naast software bouw ik ook beats. Onder de naam Vindoe maak ik Afro-, Dancehall- en
-            Urban-beats. Hieronder luister je mijn nieuwste werk, meer vind je op SoundCloud.
+            Naast software bouw ik ook beats. Onder de naam Vindoe maak ik vooral Dancehall en
+            Shatta, maar ook onder andere Afro, HipHop, R&B, Trap en meer. Hieronder luister je
+            beats die ik online heb staan, meer vind je op SoundCloud.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {GENRES.map((genre) => (
-              <span
-                key={genre}
-                className="rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-600"
-              >
-                {genre}
-              </span>
-            ))}
-          </div>
         </section>
       </Reveal>
 
@@ -54,13 +62,43 @@ export default function BeatsTab() {
         </section>
       )}
 
+      {/* Demo's op social media */}
+      <section>
+        <h2 className="mb-2 text-2xl font-bold text-gray-900">Demo&apos;s op social media</h2>
+        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-gray-600">
+          Demo&apos;s van mijn beats staan ook op TikTok en Instagram, als korte clips.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {demoChannels.map(({ name, handle, url, Icon, cta }, i) => (
+            <Reveal key={name} delay={i * 100}>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-center gap-4 rounded-lg border border-gray-200 bg-gray-50 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-lg"
+              >
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gray-900 text-white transition-colors group-hover:bg-red-600">
+                  <Icon className="h-7 w-7" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-bold text-gray-900 transition-colors group-hover:text-red-600">
+                    {name} <span className="font-normal text-gray-500">{handle}</span>
+                  </span>
+                  <span className="mt-1 block text-sm font-semibold text-red-600">{cta}</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Vervolgstappen */}
       <section>
         <h2 className="mb-6 text-2xl font-bold text-gray-900">Meer van Vindoe</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <Reveal>
             <a
-              href={SOUNDCLOUD_URL}
+              href={socialLinks.soundcloud}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex h-full flex-col rounded-lg border border-gray-200 bg-gray-50 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-lg"
@@ -69,7 +107,7 @@ export default function BeatsTab() {
                 Alle tracks op SoundCloud
               </h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
-                Luister, like en volg om nieuwe beats als eerste te horen.
+                Luister alle tracks die ik online heb staan op SoundCloud.
               </p>
               <span className="mt-4 text-sm font-semibold text-red-600">Naar SoundCloud →</span>
             </a>
