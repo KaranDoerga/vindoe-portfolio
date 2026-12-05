@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import type { Project } from '@/data/projects'
 import TechIcon from './TechIcon'
@@ -16,15 +16,12 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const cover = project.screenshots[0]
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  const playPreview = () => {
-    videoRef.current?.play().catch(() => {})
-  }
-  const pausePreview = () => {
-    const video = videoRef.current
-    if (!video) return
-    video.pause()
-    video.currentTime = 0
-  }
+  // De video speelt automatisch af, behalve als de bezoeker minder beweging wil
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videoRef.current?.pause()
+    }
+  }, [])
   const visibleTags = project.techStack.slice(0, MAX_TAGS)
   const extraTags = project.techStack.length - visibleTags.length
 
@@ -33,10 +30,6 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
       type="button"
       onClick={() => onOpen(project)}
       aria-haspopup="dialog"
-      onMouseEnter={playPreview}
-      onMouseLeave={pausePreview}
-      onFocus={playPreview}
-      onBlur={pausePreview}
       className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-600 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
     >
       {/* Cover */}
@@ -46,10 +39,11 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
             ref={videoRef}
             src={`${project.video.src}#t=0.001`}
             poster={project.video.poster}
+            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-hidden="true"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
